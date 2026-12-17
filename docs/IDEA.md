@@ -44,6 +44,9 @@ they go wrong faster when AI agents produce work at machine speed.
 ```
           people and agents
                  |
+          loop    (goal approved by a person -> versioned stages -> budgeted
+                 |  search -> checks -> release; stale when a method changes)
+                 |
           agents  (queue: requests, human approval, routing rules as data)
                  |
           gates   (agent-harness hooks: rules enforced on every prompt and tool call)

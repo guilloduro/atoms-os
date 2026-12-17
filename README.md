@@ -36,6 +36,7 @@ Each module works on its own. Standard library only, except `modelgraph`.
 | `agents` | A request queue where models write and code decides: fixed state machine, nothing is claimed before a named human approves, routing rules as versioned data, work ordered by Smith's rule, hash-chained log, members as Markdown files. | [agents](docs/agents.md) | `python examples/agents/demo.py` |
 | `record` | The system of record: typed items and links checked against an ontology on write, a change log that says who (human or agent) and why, branches that only a person can merge, an impact walk, and bottleneck queries. | [record](docs/record.md) | `python examples/record/demo.py` |
 | `modelgraph` | A first-principles system model: one Python function is one physical quantity, with its unit, equation and source. Built on Apache Hamilton. A local viewer draws the graph from the running code, with method choices, sweeps with Pareto fronts, and receipts for external tools. | [modelgraph](docs/modelgraph.md) | `python examples/modelgraph/run_headless.py` |
+| `loop` | The engineering loop, on top of the other modules: a goal (objective, constraints with owners and reasons, design ranges, run budget) that only a declared person can approve; a pipeline of versioned stages (Python or JSON-in/JSON-out programs) with physical checks; a seeded search within the budget (map, refine, confirm); release of the best feasible design; stale or suspect flags when a method changes. Agents draft and propose; a person approves and releases. | [loop](docs/loop.md) | `python examples/loop/bracket/demo.py` |
 
 ## Quick start
 
@@ -46,6 +47,7 @@ python -m pip install -e ".[modelgraph,dev]"
 python -m pytest -q
 python examples/record/demo.py
 python -m atoms_os.modelgraph examples/modelgraph/demo_satellite   # opens a local viewer
+python examples/loop/bracket/demo.py   # goal -> approved -> search -> checks -> release -> stale
 ```
 
 Python 3.11 or newer. `git` on PATH for the experiments and push-trace tests. All examples use synthetic data
@@ -65,9 +67,11 @@ analogy to help a reader place the modules, not a claim of equivalence.
 | `ledger`, experiment provenance, impact walk | Data lineage and audit |
 | `agents` queue with human approval | AIP agents with staged edits for human review |
 | `experiments` plan, hypotheses, refusal rules | AIP Evals; MLflow-style experiment tracking |
+| `loop` goal approval, run budget, release refusals | Foundry action types with submission criteria, applied to a design search |
 
 Other tools in this space: Flow Engineering and Dalus (commercial requirements and model-based systems
-engineering platforms), Valispace (requirements traceability), Nominal (hardware test data), OpenMDAO
+engineering platforms), Valispace (requirements traceability), Nominal (hardware test data), autonomous engineering agents that run
+simulation loops in the cloud (for example Vertical), OpenMDAO
 (multidisciplinary design optimisation), and Apache Hamilton, which `modelgraph` is built on. atoms-os differs in
 being small, open and physics-first, with the governance rules written as tested code.
 
@@ -83,7 +87,9 @@ This will evolve. Next, roughly in order:
    architecture, each with a scorecard (requirements as a pass/fail gate first, then the Pareto front).
 4. A shared server with real identities, so "only a person can merge" is enforced by authentication rather than
    by a declared actor type; PostgreSQL once many agents write at once.
-5. One viewer over the record, the ledger and the model graph.
+5. Real solvers as `loop` stages (meshing, CFD, FEA) on remote runners, and a better optimiser than the current
+   map-refine-confirm search.
+6. One viewer over the record, the ledger, the model graph and the loop's runs.
 
 ## What is not here
 

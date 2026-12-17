@@ -8,6 +8,7 @@ Modules (each usable alone):
     record       typed items and links checked against an ontology; every change says who and why
     gates        agent-harness hooks that enforce operating rules in code
     modelgraph   first-principles system model: one function = one physical quantity
+    loop         goal -> versioned stages -> budgeted search -> checks -> release; stale and suspect runs
 """
 
 __version__ = "0.1.0"
