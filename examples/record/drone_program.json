@@ -1,0 +1,554 @@
+{
+ "_note": "Synthetic example program for atoms_os.record. Every name, number and organisation is invented.",
+ "items": [
+  {
+   "id": "PRG-01",
+   "type": "Program",
+   "name": "Parcel delivery drone (synthetic example)",
+   "values": {
+    "goal": "Deliver a 2 kg parcel 10 km away and return, in light wind."
+   }
+  },
+  {
+   "id": "OBJ-01",
+   "type": "Objective",
+   "name": "Carry 2 kg over a 10 km radius",
+   "values": {
+    "text": "Carry a 2 kg parcel to a point 10 km away and return without recharging.",
+    "source": "synthetic example"
+   }
+  },
+  {
+   "id": "SUB-01",
+   "type": "Subsystem",
+   "name": "Airframe",
+   "values": {
+    "description": "Frame, arms, landing gear."
+   }
+  },
+  {
+   "id": "SUB-02",
+   "type": "Subsystem",
+   "name": "Propulsion",
+   "values": {
+    "description": "Motors and propellers."
+   }
+  },
+  {
+   "id": "SUB-03",
+   "type": "Subsystem",
+   "name": "Power",
+   "values": {
+    "description": "Battery and power distribution."
+   }
+  },
+  {
+   "id": "SUB-04",
+   "type": "Subsystem",
+   "name": "Avionics",
+   "values": {
+    "description": "Flight controller, speed controllers, radio."
+   }
+  },
+  {
+   "id": "REQ-01",
+   "type": "Requirement",
+   "name": "Flight endurance",
+   "values": {
+    "text": "The drone shall fly at least 30 min carrying a 2 kg payload.",
+    "status": "agreed",
+    "verification": [
+     "test",
+     "analysis"
+    ],
+    "source": "synthetic example",
+    "limit": {
+     "op": ">=",
+     "value": 30,
+     "unit": "min"
+    },
+    "owner": "Chief engineer (example role)",
+    "owner_kind": "human",
+    "reason": "20 km round trip at cruise speed plus a landing reserve.",
+    "disposition": "keep"
+   }
+  },
+  {
+   "id": "REQ-02",
+   "type": "Requirement",
+   "name": "Maximum take-off mass",
+   "values": {
+    "text": "The take-off mass shall not exceed 6 kg.",
+    "status": "agreed",
+    "verification": [
+     "inspection",
+     "test"
+    ],
+    "source": "synthetic example",
+    "limit": {
+     "op": "<=",
+     "value": 6,
+     "unit": "kg"
+    },
+    "owner": "Systems engineer (example role)",
+    "owner_kind": "human",
+    "reason": "Keeps the drone in the lighter operating category assumed by this example.",
+    "disposition": "keep"
+   }
+  },
+  {
+   "id": "REQ-03",
+   "type": "Requirement",
+   "name": "Usable battery energy",
+   "values": {
+    "text": "The battery shall store at least 400 Wh of usable energy.",
+    "status": "pending",
+    "verification": [
+     "analysis",
+     "test"
+    ],
+    "source": "synthetic example",
+    "limit": {
+     "op": ">=",
+     "value": 400,
+     "unit": "Wh"
+    },
+    "owner": "sizing-agent (example)",
+    "owner_kind": "agent",
+    "reason": "Derived from the endurance limit at an estimated hover power.",
+    "disposition": "keep"
+   }
+  },
+  {
+   "id": "REQ-04",
+   "type": "Requirement",
+   "name": "Gust tolerance",
+   "values": {
+    "text": "The drone shall hold position in gusts up to [TBD] m/s.",
+    "status": "open",
+    "verification": [
+     "test"
+    ],
+    "source": "synthetic example"
+   }
+  },
+  {
+   "id": "REQ-05",
+   "type": "Requirement",
+   "name": "Arm stiffness",
+   "values": {
+    "text": "The first bending mode of each arm shall stay above 80 Hz.",
+    "status": "agreed",
+    "verification": [
+     "analysis",
+     "test"
+    ],
+    "source": "synthetic example",
+    "limit": {
+     "op": ">",
+     "value": 80,
+     "unit": "Hz"
+    },
+    "owner": "Structures engineer (example role)",
+    "owner_kind": "human",
+    "reason": "Keep the arm mode above the rotor speed range of this example.",
+    "disposition": "question",
+    "question": "Is 60 Hz enough if the motors sit on soft mounts?"
+   }
+  },
+  {
+   "id": "DEC-01",
+   "type": "Decision",
+   "name": "Battery cell chemistry",
+   "values": {
+    "text": "Choose the cell chemistry for the pack.",
+    "status": "open",
+    "source": "synthetic example"
+   }
+  },
+  {
+   "id": "DEC-02",
+   "type": "Decision",
+   "name": "Folding arms",
+   "values": {
+    "text": "Use folding arms so the drone fits a standard van.",
+    "status": "decided",
+    "date": "2026-11-02",
+    "decided_by": "Chief engineer (example role)",
+    "source": "synthetic example"
+   }
+  },
+  {
+   "id": "PRT-01",
+   "type": "Part",
+   "name": "Battery pack",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 1.6,
+     "unit": "kg"
+    },
+    "lead_time": {
+     "value": 10,
+     "unit": "wk"
+    },
+    "lead_evidence": "estimate",
+    "unit_cost": 420,
+    "cost_evidence": "estimate"
+   }
+  },
+  {
+   "id": "PRT-02",
+   "type": "Part",
+   "name": "Motor set (4 motors)",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 800,
+     "unit": "g"
+    },
+    "lead_time": {
+     "value": 14,
+     "unit": "wk"
+    },
+    "lead_evidence": "quoted",
+    "unit_cost": 610,
+    "cost_evidence": "sourced"
+   }
+  },
+  {
+   "id": "PRT-03",
+   "type": "Part",
+   "name": "Carbon arm",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 300,
+     "unit": "g"
+    },
+    "lead_time": {
+     "value": 6,
+     "unit": "wk"
+    },
+    "lead_evidence": "estimate"
+   }
+  },
+  {
+   "id": "PRT-04",
+   "type": "Part",
+   "name": "Flight controller",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 90,
+     "unit": "g"
+    },
+    "lead_time": {
+     "value": 3,
+     "unit": "wk"
+    },
+    "lead_evidence": "quoted",
+    "cost_evidence": "quote-needed"
+   }
+  },
+  {
+   "id": "PRT-05",
+   "type": "Part",
+   "name": "Frame assembly",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 1.2,
+     "unit": "kg"
+    }
+   }
+  },
+  {
+   "id": "PRT-06",
+   "type": "Part",
+   "name": "Speed controller board",
+   "values": {
+    "kind": "part",
+    "baseline": true,
+    "mass": {
+     "value": 120,
+     "unit": "g"
+    },
+    "lead_time": {
+     "value": 5,
+     "unit": "wk"
+    },
+    "lead_evidence": "quoted"
+   }
+  },
+  {
+   "id": "ORG-01",
+   "type": "Organization",
+   "name": "Example Cells Co. (fictional)",
+   "values": {
+    "role": "supplier"
+   }
+  },
+  {
+   "id": "ORG-02",
+   "type": "Organization",
+   "name": "Example Motors Co. (fictional)",
+   "values": {
+    "role": "manufacturer"
+   }
+  },
+  {
+   "id": "ORG-03",
+   "type": "Organization",
+   "name": "Example Composites Co. (fictional)",
+   "values": {
+    "role": "supplier"
+   }
+  },
+  {
+   "id": "ORG-04",
+   "type": "Organization",
+   "name": "Supplier to be found",
+   "values": {
+    "role": "placeholder"
+   }
+  },
+  {
+   "id": "MS-01",
+   "type": "Milestone",
+   "name": "First payload flight",
+   "values": {
+    "target_date": "2027-03-01",
+    "basis": "Synthetic plan for this example."
+   }
+  },
+  {
+   "id": "TST-01",
+   "type": "Test",
+   "name": "Endurance flight with 2 kg payload",
+   "values": {
+    "procedure": "Hover and cruise loop until the reserve alarm; log time and energy.",
+    "status": "planned"
+   }
+  },
+  {
+   "id": "TST-02",
+   "type": "Test",
+   "name": "Weigh-in",
+   "values": {
+    "procedure": "Weigh the ready-to-fly drone with payload on a calibrated scale.",
+    "status": "planned"
+   }
+  }
+ ],
+ "links": [
+  {
+   "source": "OBJ-01",
+   "rel": "of",
+   "target": "PRG-01"
+  },
+  {
+   "source": "SUB-01",
+   "rel": "of",
+   "target": "PRG-01"
+  },
+  {
+   "source": "SUB-02",
+   "rel": "of",
+   "target": "PRG-01"
+  },
+  {
+   "source": "SUB-03",
+   "rel": "of",
+   "target": "PRG-01"
+  },
+  {
+   "source": "SUB-04",
+   "rel": "of",
+   "target": "PRG-01"
+  },
+  {
+   "source": "REQ-01",
+   "rel": "derives_from",
+   "target": "OBJ-01"
+  },
+  {
+   "source": "REQ-02",
+   "rel": "derives_from",
+   "target": "OBJ-01"
+  },
+  {
+   "source": "REQ-03",
+   "rel": "derives_from",
+   "target": "REQ-01"
+  },
+  {
+   "source": "REQ-04",
+   "rel": "derives_from",
+   "target": "OBJ-01"
+  },
+  {
+   "source": "REQ-05",
+   "rel": "derives_from",
+   "target": "REQ-02"
+  },
+  {
+   "source": "REQ-01",
+   "rel": "allocated_to",
+   "target": "SUB-03"
+  },
+  {
+   "source": "REQ-02",
+   "rel": "allocated_to",
+   "target": "SUB-01"
+  },
+  {
+   "source": "REQ-03",
+   "rel": "allocated_to",
+   "target": "SUB-03"
+  },
+  {
+   "source": "REQ-04",
+   "rel": "allocated_to",
+   "target": "SUB-02"
+  },
+  {
+   "source": "REQ-05",
+   "rel": "allocated_to",
+   "target": "SUB-01"
+  },
+  {
+   "source": "PRT-01",
+   "rel": "part_of",
+   "target": "SUB-03"
+  },
+  {
+   "source": "PRT-02",
+   "rel": "part_of",
+   "target": "SUB-02"
+  },
+  {
+   "source": "PRT-03",
+   "rel": "part_of",
+   "target": "PRT-05"
+  },
+  {
+   "source": "PRT-05",
+   "rel": "part_of",
+   "target": "SUB-01"
+  },
+  {
+   "source": "PRT-04",
+   "rel": "part_of",
+   "target": "SUB-04"
+  },
+  {
+   "source": "PRT-06",
+   "rel": "part_of",
+   "target": "SUB-04"
+  },
+  {
+   "source": "PRT-01",
+   "rel": "addresses",
+   "target": "REQ-03"
+  },
+  {
+   "source": "PRT-02",
+   "rel": "addresses",
+   "target": "REQ-01"
+  },
+  {
+   "source": "PRT-03",
+   "rel": "addresses",
+   "target": "REQ-05"
+  },
+  {
+   "source": "TST-01",
+   "rel": "verifies",
+   "target": "REQ-01"
+  },
+  {
+   "source": "TST-02",
+   "rel": "verifies",
+   "target": "REQ-02"
+  },
+  {
+   "source": "TST-01",
+   "rel": "tests",
+   "target": "PRT-01"
+  },
+  {
+   "source": "PRT-01",
+   "rel": "candidate_supplier",
+   "target": "ORG-01"
+  },
+  {
+   "source": "PRT-02",
+   "rel": "candidate_supplier",
+   "target": "ORG-02"
+  },
+  {
+   "source": "PRT-06",
+   "rel": "candidate_supplier",
+   "target": "ORG-02"
+  },
+  {
+   "source": "PRT-03",
+   "rel": "candidate_supplier",
+   "target": "ORG-03"
+  },
+  {
+   "source": "PRT-04",
+   "rel": "candidate_supplier",
+   "target": "ORG-04"
+  },
+  {
+   "source": "PRT-01",
+   "rel": "needed_for",
+   "target": "MS-01"
+  },
+  {
+   "source": "PRT-02",
+   "rel": "needed_for",
+   "target": "MS-01"
+  },
+  {
+   "source": "PRT-03",
+   "rel": "needed_for",
+   "target": "MS-01"
+  },
+  {
+   "source": "PRT-04",
+   "rel": "needed_for",
+   "target": "MS-01"
+  },
+  {
+   "source": "DEC-01",
+   "rel": "concerns",
+   "target": "REQ-03"
+  },
+  {
+   "source": "PRT-01",
+   "rel": "blocked_by",
+   "target": "DEC-01",
+   "props": {
+    "reason": "The cell chemistry sets the pack size and the supplier.",
+    "basis": "The supplier cannot quote without a chemistry."
+   }
+  },
+  {
+   "source": "PRT-02",
+   "rel": "blocked_by",
+   "target": "REQ-04",
+   "props": {
+    "reason": "Motor size depends on the gust the drone must hold.",
+    "basis": "Thrust margin estimate in this example."
+   }
+  }
+ ]
+}

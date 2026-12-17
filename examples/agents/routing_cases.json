@@ -1,0 +1,13 @@
+{
+ "note": "SYNTHETIC labelled cases for the routing eval. C-06 is a known miss of the example rules: two keyword hits each for research and review, and a tie goes to the earlier kind in rules.json. C-08 (triage) is skipped by the eval.",
+ "cases": [
+  {"id": "C-01", "title": "Find the datasheet for the example bracket material", "text": "We need the yield strength source.", "expected_kind": "research"},
+  {"id": "C-02", "title": "Write the stiffness requirement", "text": "Requirement with owner and reason for the example bracket.", "expected_kind": "research"},
+  {"id": "C-03", "title": "Build a test fixture script", "text": "Implement the script that logs the load cell.", "expected_kind": "build"},
+  {"id": "C-04", "title": "Implement the vibration test", "text": "Test the example part on the shaker rig.", "expected_kind": "build"},
+  {"id": "C-05", "title": "Review the load case", "text": "Check the hand calculation against the solver.", "expected_kind": "review"},
+  {"id": "C-06", "title": "Audit the requirement owners", "text": "Verify every requirement has an owner.", "expected_kind": "review"},
+  {"id": "C-07", "title": "review: bolt preload table", "text": "Is the table consistent?", "expected_kind": "review"},
+  {"id": "C-08", "title": "Lunch order", "text": "Nothing the rules know about.", "expected_kind": "triage"}
+ ]
+}

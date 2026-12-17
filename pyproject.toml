@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atoms-os"
+version = "0.1.0"
+description = "An open, minimal operating system for engineering physical hardware with AI agents: model graph, claims, recorded experiments, agent queue, gates in code."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+modelgraph = ["sf-hamilton>=1.80", "numpy", "pymoo"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"atoms_os.gates" = ["*.md"]
+"atoms_os.modelgraph" = ["static/*.html", "static/*.js", "check_layout.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

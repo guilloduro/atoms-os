@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Results</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --panel: #ffffff; --line: #d3d9e1; --text: #1c2127; --muted: #5f6b7c; --faint: #8f99a8;
+    --row-line: #e7ebf0; --accent: #2d72d2; --bad: #cd4246; --good: #238551; --warn: #c87619;
+    --plot-text: #404854; --plot-grid: #e3e8ee; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1014; --panel: #15181e; --line: #2a303c; --text: #e7e9ee; --muted: #8a93a5; --faint: #5d6576;
+    --row-line: #1c2029; --accent: #5b9dff; --bad: #ff7a7a; --good: #4fc58a; --warn: #e0a24f;
+    --plot-text: #c9ced8; --plot-grid: #262b36;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 24px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  header .left { flex: 1; min-width: 0; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0; }
+  #sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  #error { color: var(--bad); font: 12.5px var(--mono); }
+  button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
+           padding: 6px 12px; font: 12.5px system-ui, sans-serif; cursor: pointer; }
+  button:hover { color: var(--text); border-color: var(--faint); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 24px 0; }
+  nav a { color: var(--accent); font-size: 12.5px; text-decoration: none; border: 1px solid var(--line); border-radius: 14px;
+          padding: 3px 10px; background: var(--panel); }
+  nav a:hover { border-color: var(--accent); }
+  main { padding: 8px 24px 40px; }
+  section h2 { font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin: 26px 0 4px;
+               display: inline-block; color: #fff; background: #394b59; padding: 3px 9px; border-radius: 4px; }
+  section .secnote { color: var(--faint); font-size: 12px; margin: 0 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 16px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 12px; min-width: 0; }
+  .card h3 { font-size: 13.5px; font-weight: 600; margin: 0 0 8px; }
+  .card .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .plot { height: 380px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: 12px var(--mono); }
+  th { text-align: right; color: var(--faint); font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--row-line); }
+  th:first-child, td:first-child { text-align: left; font-family: system-ui, sans-serif; }
+  td.match { color: var(--good); font-weight: 600; } td.lastdigit { color: var(--warn); font-weight: 600; }
+  td.DIFFERS { color: var(--bad); font-weight: 700; }
+  .busy { color: var(--muted); font-size: 13px; padding: 30px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <h1 id="title">Results</h1>
+    <div id="sub">Loading.</div>
+    <div id="error"></div>
+  </div>
+  <button type="button" id="refresh">Refresh</button>
+</header>
+<nav id="nav"></nav>
+<main id="main"><div class="busy">Calculating with the inputs of the model window.</div></main>
+<!-- plotly.js 4.1.1 (MIT), pinned; the integrity hash makes the browser refuse any other bytes. -->
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"
+        integrity="sha384-AFNp2MtSm5/oZbEs/J19F/Ah57MEiVsoed8nE3fq2Wnccdl1u/EkyJ9XKKU8rt7+" crossorigin="anonymous"></script>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const block = new URLSearchParams(location.search).get('block') || '';
+try { document.documentElement.dataset.theme = localStorage.getItem('modelGraphTheme') || 'light'; } catch (e) {}
+
+function current() {  // the inputs and methods of the model window (it writes them after every run)
+  try { return JSON.parse(localStorage.getItem('modelGraphCurrent') || '{}'); } catch (e) { return {}; }
+}
+
+let running = 0;
+async function load() {
+  const run = ++running, cur = current();
+  $('#sub').textContent = 'Calculating with the inputs of the model window.';
+  let r;
+  try {
+    r = await (await fetch('/api/results', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                             body: JSON.stringify({ block, inputs: cur.IN || {}, config: cur.CFG || {} }) })).json();
+  } catch (e) { $('#error').textContent = 'Server not reachable.'; return; }
+  if (run !== running) return;
+  $('#error').textContent = r.error || '';
+  if (r.error) return;
+  document.title = r.label + ' Results';
+  $('#title').textContent = r.label + ': results';
+  const changed = Object.keys(cur.IN || {}).length;
+  $('#sub').textContent = 'Computed now with the inputs of the model window' + (changed ? '' : ' (defaults)') +
+    '. Change an input there and this page follows.';
+  draw(r.sections);
+}
+
+function draw(sections) {
+  const main = $('#main'), nav = $('#nav'); main.innerHTML = ''; nav.innerHTML = '';
+  sections.forEach((s, i) => {
+    const sec = el('section'); sec.id = 's' + i;
+    sec.append(el('h2', '', s.label));
+    sec.append(el('div', 'secnote', s.error ? '' : 'Calculated in ' + s.seconds + ' s.'));
+    if (s.error) { sec.append(el('div', 'card', 'This block could not draw its results: ' + s.error)); main.append(sec); return; }
+    const grid = el('div', 'grid'); sec.append(grid); main.append(sec);
+    const a = el('a', '', s.label); a.href = '#s' + i; nav.append(a);
+    for (const it of s.items) {
+      const card = el('div', 'card'); card.append(el('h3', '', it.title)); grid.append(card);
+      if (it.type === 'table') card.append(tableEl(it));
+      else {  // a plot may ask for more height (layout.height, e.g. a drawing to scale); default 380 px
+        const p = el('div', 'plot'); if (it.layout && it.layout.height) p.style.height = it.layout.height + 'px';
+        card.append(p); plotIn(p, it);
+      }
+      if (it.note) card.append(el('div', 'note', it.note));
+    }
+  });
+}
+
+function tableEl(it) {
+  const wrap = el('div', 'tablewrap'), t = el('table'), head = el('tr');
+  it.columns.forEach(c => head.append(el('th', '', c))); t.append(head);
+  for (const row of it.rows) {
+    const tr = el('tr');
+    row.forEach(x => {
+      const status = ['match', 'last digit', 'DIFFERS'].includes(x) ? x.replace(' ', '') : '';
+      tr.append(el('td', status, typeof x === 'number' ? x.toLocaleString('en-US', { maximumFractionDigits: 6 }) : x));
+    });
+    t.append(tr);
+  }
+  wrap.append(t); return wrap;
+}
+
+function plotIn(div, it) {
+  const grid = css('--plot-grid'), lay = JSON.parse(JSON.stringify(it.layout || {}));
+  for (const ax of ['xaxis', 'yaxis']) lay[ax] = { gridcolor: grid, zerolinecolor: grid, ...(lay[ax] || {}) };
+  Plotly.newPlot(div, it.data, {
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', margin: { l: 60, r: 16, t: 8, b: 48 },
+    font: { color: css('--plot-text'), size: 11 }, legend: { font: { size: 10.5 } },
+    colorway: [css('--accent'), '#1c8a7a', '#c87619', '#7961db', '#cd4246', '#738694'], ...lay,
+  }, { displaylogo: false, responsive: true });
+}
+
+$('#refresh').onclick = load;
+let pending = null;
+window.addEventListener('storage', e => {  // the model window ran with new inputs
+  if (e.key !== 'modelGraphCurrent') return;
+  clearTimeout(pending); pending = setTimeout(load, 300);
+});
+let VERSION = null;
+async function pollVersion() {  // the app's files changed: reload, like the model window
+  try {
+    const v = (await (await fetch('/api/version', { cache: 'no-store' })).json()).version;
+    if (VERSION === null) VERSION = v; else if (v !== VERSION) { location.reload(); return; }
+  } catch (e) {}
+  setTimeout(pollVersion, 2000);
+}
+load().then(pollVersion);
+</script>
+</body>
+</html>

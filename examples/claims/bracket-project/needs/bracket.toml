@@ -1,0 +1,57 @@
+# Needs for a small-satellite equipment bracket. SYNTHETIC EXAMPLE: every number, document name and decision
+# below is an example value made up to show the checker. "Launcher A" and "Launcher B" are fictional.
+#
+# One [[need]] per claim. Required: id, quantity, applies_to (the conditions, comma-separated), op, value, unit,
+# kind, owner, source. kind: requirement | recommendation | assumption | design_choice.
+# Optional: statement, used_as (how a tool consumes it), binding (false = the owner ruled it does not bind),
+# decision (which decision set binding). Owners are roles, never departments.
+
+[[need]]
+id = "N-001"
+statement = "First natural frequency of the bracket (secondary structure) at or above the Launcher A recommendation"
+quantity = "first_natural_frequency"
+applies_to = "secondary structure, launch, launcher A"
+op = ">="
+value = 35.0                        # example value
+unit = "Hz"
+kind = "recommendation"
+owner = "lead-engineer"
+source = "Launcher A user guide (example document), sec. 4.1: recommended minimum for secondary structure"
+
+[[need]]
+id = "N-002"
+statement = "First longitudinal mode of the whole spacecraft (primary structure) on Launcher B"
+quantity = "first_natural_frequency"
+applies_to = "primary structure, longitudinal, launch, launcher B"
+op = ">="
+value = 20.0                        # example value
+unit = "Hz"
+kind = "requirement"
+owner = "structures-engineer"
+source = "Launcher B user manual (example document), sec. 3.2"
+
+[[need]]
+id = "N-003"
+statement = "Bracket mass at or below its allocation"
+quantity = "bracket_mass"
+applies_to = "bracket, flight hardware"
+op = "<="
+value = 0.30                        # example value
+unit = "kg"
+kind = "requirement"
+owner = "lead-engineer"
+source = "System mass budget (example), line 14"
+binding = false
+decision = "D-007 (lead-engineer): mass is tracked against the system budget, not gated per part"
+
+[[need]]
+id = "N-004"
+statement = "Minimum wall thickness the machine shop can hold"
+quantity = "min_wall_thickness"
+applies_to = "bracket, machined aluminium"
+op = ">="
+value = 1.5                         # example value
+unit = "mm"
+kind = "design_choice"
+owner = ""                          # nobody has taken ownership yet: the checker reports it
+source = "Machine shop capability sheet (example)"

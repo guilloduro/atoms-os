@@ -1,0 +1,5 @@
+# Tool files the checker reads besides needs/*.toml. Paths are relative to this folder.
+# "example_sizer_json" is the example adapter shipped in atoms_os.claims.adapters.
+[[adapter]]
+name = "example_sizer_json"
+path = "tools/design.json"

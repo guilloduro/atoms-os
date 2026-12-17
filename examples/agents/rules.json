@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "note": "SYNTHETIC EXAMPLE rules for the atoms_os.agents demo. Bump version on every change; it is stamped on every routing event.",
+ "models": ["small", "large"],
+ "default_model": "large",
+ "efforts": ["low", "medium", "high"],
+ "priority": {
+  "from_a_person": 1,
+  "urgent_words": ["\\burgent\\b", "\\basap\\b", "\\bblocking\\b"],
+  "later_words": ["\\bsomeday\\b", "\\bwhen you have time\\b"],
+  "range": [1, 5]
+ },
+ "probation": {"min_scored_jobs": 3, "min_average": 4.0},
+ "approval": {"approvers": ["founder"], "auto_approve": false,
+              "why": "Example policy: every request, whoever creates it, waits for a person's approval before work starts."},
+ "kinds": {
+  "research": {"assignee": "requirements-engineer", "model": "large", "effort": "medium", "priority": 3,
+               "keywords": ["\\bresearch\\b", "\\bfind\\b", "\\bsource", "\\bdatasheet", "\\bstandard\\b", "\\brequirement"]},
+  "build":    {"assignee": "test-engineer", "model": "large", "effort": "high", "priority": 3,
+               "keywords": ["\\bbuild\\b", "\\bimplement", "\\btest", "\\bscript\\b", "\\bfixture\\b", "\\brig\\b"]},
+  "review":   {"assignee": "reviewer", "model": "large", "effort": "medium", "priority": 3,
+               "keywords": ["\\breview", "\\bcheck\\b", "\\baudit\\b", "\\bverify\\b"]},
+  "triage":   {"assignee": "reviewer", "model": "small", "effort": "low", "priority": 2, "keywords": []}
+ },
+ "prefixes": {"research:": "research", "build:": "build", "review:": "review"},
+ "sizes": {"research": 2, "build": 8, "review": 1, "triage": 0.5, "default": 3},
+ "departments": [{"id": "leadership"}, {"id": "engineering"}],
+ "staffing": {"staffer": "reviewer", "parallel": 2, "models": ["small", "large"], "default_model": "large"}
+}
